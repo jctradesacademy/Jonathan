@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JC TRADES ACADEMY | Learn. Analyse. Trade. Succeed.</title>
+
+<style>
+:root {
+  --gold: #e8b923;
+  --gold-light: #ffdf70;
+  --black: #080808;
+  --panel: #141414;
+  --white: #ffffff;
+  --muted: #aaaaaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.96);
+  border-bottom: 1px solid #705711;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.logo span { color: white; }
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  font-size: 20px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg,var(--gold-light),var(--gold));
+  color: #080808;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.hero {
+  min-height: 570px;
+  padding: 100px 7%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,#080808 10%,rgba(8,8,8,.87) 55%,rgba(8,8,8,.4)),
+    url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content { max-width: 720px; }
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(40px,7vw,76px);
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+h1 span, h2 span { color: var(--gold); }
+
+.hero p {
+  color: #dddddd;
+  font-size: 18px;
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title h2 {
+  font-size: clamp(28px,4vw,42px);
+  margin-bottom: 10px;
+}
+
+.section-title p { color: var(--muted); }
+
+.features, .courses, .plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #333;
+  padding: 28px;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.card .icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.card p { color: #bbbbbb; }
+
+.about {
+  background: #101010;
+}
+
+.about-content {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-content h2 {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.about-content p { color: #bbb; }
+
+.gold-line {
+  width: 70px;
+  height: 4px;
+  background: var(--gold);
+  margin: 18px 0;
+}
+
+.plan {
+  text-align: center;
+}
+
+.plan h3 {
+  font-size: 23px;
+}
+
+.plan ul {
+  list-style: none;
+  text-align: left;
+  margin: 22px 0;
+}
+
+.plan li {
+  padding: 7px 0;
+  color: #ddd;
+}
+
+.plan li::before {
+  content: "✓ ";
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.premium { border-color: var(--gold); }
+
+.community {
+  text-align: center;
+  background: linear-gradient(135deg,#191407,#080808);
+}
+
+.community p {
+  color: #bbb;
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 6%;
+  border-top: 1px solid #55420e;
+  color: #aaa;
+}
+
+footer strong { color: var(--gold); }
+
+@media(max-width:800px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #101010;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a { padding: 7px; }
+
+  .hero {
+    min-height: 530px;
+    padding: 75px 6%;
+  }
+
+  .about-content { grid-template-columns: 1fr; }
+
+  section { padding: 60px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a class="logo" href="#home">JC TRADES <span>ACADEMY</span></a>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#courses" onclick="closeMenu()">Courses</a>
+    <a href="#membership" onclick="closeMenu()">Membership</a>
+    <a href="#community" onclick="closeMenu()">Contact</a>
+    <a href="#account" onclick="closeMenu()">Login</a>
+    <a class="btn" href="#account" onclick="closeMenu()">Register</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO JC TRADES ACADEMY</div>
+
+    <h1>
+      LEARN. ANALYSE.<br>
+      <span>TRADE. SUCCEED.</span>
+    </h1>
+
+    <p>
+      Your journey into Forex trading starts here.
+      Learn Smart Money Concepts, understand market
+      structure and develop your trading knowledge
+      with JC Trades Academy.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#courses">Start Learning →</a>
+      <a class="btn btn-outline" href="#membership">Explore Membership</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>WHY CHOOSE <span>JC TRADES?</span></h2>
+    <p>Building knowledge, discipline and trading confidence.</p>
+  </div>
+
+  <div class="features">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Forex Education</h3>
+      <p>Understand the Forex market from the basics to advanced concepts.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>SMC Strategies</h3>
+      <p>Study liquidity, market structure, order blocks and price action.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📈</div>
+      <h3>Market Analysis</h3>
+      <p>Learn how to analyse markets and develop independent trading decisions.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Trading Discipline</h3>
+      <p>Build patience, consistency and responsible risk management habits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-content">
+    <div>
+      <div class="eyebrow">ABOUT OUR ACADEMY</div>
+      <h2>WELCOME TO <span>JC TRADES ACADEMY</span></h2>
+      <div class="gold-line"></div>
+      <p>
+        JC Trades Academy is a Forex education platform
+        dedicated to helping aspiring traders understand
+        the financial markets through structured learning.
+      </p>
+      <br>
+      <p>
+        Our mission is to make trading education accessible,
+        promote disciplined trading and help students build
+        their knowledge step by step.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>OUR MISSION</h3>
+      <p>
+        To educate, inspire and empower traders with the
+        knowledge and skills needed to approach financial
+        markets responsibly.
+      </p>
+      <br>
+      <h3>OUR MOTTO</h3>
+      <p>Learn. Analyse. Trade. Succeed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="section-title">
+    <h2>EXPLORE OUR <span>COURSES</span></h2>
+    <p>Build your trading knowledge one lesson at a time.</p>
+  </div>
+
+  <div class="courses">
+    <div class="card">
+      <div class="icon">📖</div>
+      <h3>Forex Basics</h3>
+      <p>Learn currency pairs, pips, spreads, lots and how Forex works.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>SMC Academy</h3>
+      <p>Explore liquidity, BOS, CHoCH, order blocks and fair value gaps.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📉</div>
+      <h3>Market Structure</h3>
+      <p>Understand trends, higher highs, higher lows and market movements.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Trading Psychology</h3>
+      <p>Study patience, discipline, emotions and risk management.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="membership">
+  <div class="section-title">
+    <h2>CHOOSE YOUR <span>LEARNING PLAN</span></h2>
+    <p>Start free and upgrade when you're ready.</p>
+  </div>
+
+  <div class="plans">
+    <div class="card plan">
+      <h3>FREE PLAN</h3>
+      <h2>FREE</h2>
+      <ul>
+        <li>Forex introduction</li>
+        <li>Basic trading lessons</li>
+        <li>SMC introduction</li>
+        <li>Selected analysis</li>
+        <li>Student account</li>
+      </ul>
+      <a class="btn" href="#account">Join Free</a>
+    </div>
+
+    <div class="card plan premium">
+      <h3>PREMIUM PLAN</h3>
+      <h2>PREMIUM</h2>
+      <ul>
+        <li>Advanced Forex education</li>
+        <li>Complete SMC lessons</li>
+        <li>Exclusive analysis</li>
+        <li>Premium signals</li>
+        <li>Advanced learning materials</li>
+      </ul>
+      <a class="btn" href="#account">Explore Premium</a>
+    </div>
+  </div>
+</section>
+
+<section id="account">
+  <div class="section-title">
+    <h2>YOUR TRADING JOURNEY <span>STARTS HERE</span></h2>
+    <p>Student registration and login will be available in our next development stage.</p>
+  </div>
+  <div style="text-align:center">
+    <a class="btn" href="mailto:contact@jctradesacademy.com">Contact the Academy</a>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="section-title">
+    <h2>JOIN THE <span>JC TRADES COMMUNITY</span></h2>
+  </div>
+  <p>
+    Learn, share knowledge and grow with a community
+    focused on responsible Forex education.
+  </p>
+  <a class="btn btn-outline" href="#account">Connect With Us</a>
+</section>
+
+</main>
+
+<footer>
+  <strong>JC TRADES ACADEMY</strong>
+  <p>Learn. Analyse. Trade. Succeed.</p>
+  <p>© 2026 JC Trades Academy. All rights reserved.</p>
+  <p>Forex trading involves risk. Education does not guarantee profits.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
